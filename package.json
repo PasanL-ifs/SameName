@@ -1,0 +1,47 @@
+{
+  "name": "bb-pr-monitor",
+  "displayName": "Bitbucket PR Monitor",
+  "description": "Monitor your Bitbucket PRs and pipelines — queue status, approvals, build health.",
+  "version": "0.1.3",
+  "publisher": "ifs-local",
+  "engines": { "vscode": "^1.74.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bb-pr-monitor",
+          "title": "Bitbucket PR Monitor",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "bb-pr-monitor": [
+        {
+          "type": "webview",
+          "id": "bbPrMonitor.panel",
+          "name": "PR Queue"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bbPrMonitor.refresh",
+        "title": "Refresh PR Monitor",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "bbPrMonitor.refresh",
+          "when": "view == bbPrMonitor.panel",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}
